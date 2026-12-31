@@ -1,0 +1,98 @@
+# DESIGN.md
+
+> Single source of truth for UI aesthetics, tokens, and component grammar in this project. Read this file before writing or modifying any interface code.
+
+## 1. Visual Direction & Reference Systems
+
+- **Product & audience:** <!-- What this product does and who uses it -->
+- **Chosen archetype:** <!-- One of the 10 archetypes from design-languages -->
+- **Primary mode:** <!-- Light-first | Dark-first | Balanced light/dark -->
+- **Reference systems:**
+  - <!-- System Name — https://canonical-url (1 lesson borrowed) -->
+  - <!-- System Name — https://canonical-url (1 lesson borrowed) -->
+- **Core thesis (1 sentence):** <!-- E.g. Crisp high-contrast Swiss minimalism where hairline borders and type hierarchy replace heavy shadows. -->
+
+## 2. Color Tokens (Light & Dark)
+
+```css
+:root {
+  --bg: /* page canvas */;
+  --surface: /* elevated card / panel */;
+  --surface-subtle: /* hover / muted fill */;
+  --border: /* default hairline border */;
+  --border-strong: /* active / emphasis border */;
+  --ink: /* primary text (min 4.5:1 vs --bg) */;
+  --ink-muted: /* secondary text (min 4.5:1 vs --bg) */;
+  --accent: /* single primary brand/action color */;
+  --accent-ink: /* text on --accent (min 4.5:1) */;
+  --accent-soft: /* tinted background for badges/selection */;
+  --success: /* semantic success */;
+  --warning: /* semantic warning */;
+  --danger: /* semantic error/destructive */;
+  --info: /* semantic info */;
+  --focus-ring: /* visible focus indicator color */;
+}
+
+[data-theme="dark"] {
+  --bg: /* dark canvas */;
+  --surface: /* elevated dark surface */;
+  --surface-subtle: /* dark hover/muted fill */;
+  --border: /* subtle dark divider */;
+  --border-strong: /* crisp active dark divider */;
+  --ink: /* primary light text */;
+  --ink-muted: /* muted light text */;
+  --accent: /* adjusted dark-mode accent */;
+  --accent-ink: /* text on dark-mode --accent */;
+  --accent-soft: /* translucent dark accent tint */;
+  --focus-ring: /* high-contrast dark focus indicator */;
+}
+```
+
+## 3. Typography
+
+- **Display / Headings:** <!-- Font family, fallback, weights, tracking -->
+- **Body / UI:** <!-- Font family, fallback, base size, line-height -->
+- **Mono / Data:** <!-- Font family for code, IDs, tabular numbers (`font-variant-numeric: tabular-nums`) -->
+- **Scale:**
+  - `--text-xs` (`0.75rem`), `--text-sm` (`0.875rem`), `--text-base` (`1rem`), `--text-lg` (`1.125rem`), `--text-xl` (`1.5rem`), `--text-2xl` (`2rem`), `--text-display` (`clamp(2.25rem, 5vw, 4rem)`)
+
+## 4. Spacing, Grid & Radius
+
+- **Base unit:** <!-- 4px or 8px -->
+- **Container max width:** <!-- E.g. 1200px or 1280px -->
+- **Grid:** <!-- E.g. 12-column responsive with 24px gutter -->
+- **Radii:** `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill`
+- **Density target:** <!-- Compact (enterprise/data) | Balanced (SaaS) | Generous (editorial/consumer) -->
+
+## 5. Elevation & Borders
+
+- **Border rule:** <!-- E.g. 1px solid var(--border); avoid stacking heavy shadows and borders -->
+- **Shadow scale:** `--shadow-sm`, `--shadow-md`, `--shadow-lg`
+
+## 6. Motion
+
+- **Primary easing:** <!-- E.g. cubic-bezier(0.2, 0.8, 0.2, 1) -->
+- **Durations:** `--dur-fast` (`120ms`), `--dur-base` (`200ms`), `--dur-slow` (`320ms`)
+- **Reduced motion:** Honor `@media (prefers-reduced-motion: reduce)` by disabling non-essential transitions and transforms.
+
+## 7. Component Conventions
+
+- **Navigation:** <!-- Sticky top bar, sidebar, command palette, max top-level items -->
+- **Buttons:** <!-- Primary, secondary, ghost, destructive; min height & padding -->
+- **Cards & Panels:** <!-- Padding, border vs shadow, hover state -->
+- **Tables & Lists:** <!-- Row height, alignment (right-align numbers with tabular-nums), empty state -->
+- **Forms & Inputs:** <!-- Label placement, error messaging, validation feedback -->
+- **Modals / Drawers:** <!-- Backdrop, Esc close, focus trap, return focus -->
+
+## 8. Accessibility Bar
+
+- WCAG 2.1 AA minimum: `4.5:1` for body text, `3:1` for large text and UI boundaries.
+- Every interactive control has a visible `:focus-visible` indicator.
+- Keyboard navigation works end-to-end (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Escape`).
+- Semantic HTML landmarks (`header`, `nav`, `main`, `footer`), labeled inputs, and accessible names on icon-only buttons.
+
+## 9. Verification Rules
+
+- Check light and dark themes at desktop (`1440px`), tablet (`768px`), and mobile (`390px`).
+- Confirm zero horizontal overflow, clean contrast, and crisp state transitions (hover, active, disabled, loading, empty, error).
+- Commit to tokens defined here; replace ad-hoc hex colors and arbitrary pixel spacing with CSS custom properties.
