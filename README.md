@@ -2,7 +2,7 @@
 
 An open-source, multi-agent skill packaging **137 verified public design systems** into **10 actionable aesthetic archetypes**, ready for **Claude Code, Cursor, Antigravity, Codex, Gemini CLI, Windsurf, GitHub Copilot, OpenCode**, and any agent supporting the [`agentskills.io`](https://agentskills.io/specification) specification.
 
-Includes a zero-build, minimal Swiss-editorial showcase & interactive explorer in [`web/`](web/index.html).
+Includes a zero-build, minimal Swiss showcase & interactive explorer in [`web/`](web/index.html) — live at **[design-languages-livid.vercel.app](https://design-languages-livid.vercel.app)**.
 
 ---
 
