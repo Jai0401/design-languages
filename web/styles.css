@@ -233,12 +233,24 @@ a {
   font-family: var(--font-mono);
   font-size: 12px;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   transition: border-color 140ms var(--ease), background 140ms var(--ease);
 }
 
 .icon-btn:hover:not(:disabled) {
   border-color: var(--border-strong);
   background: var(--surface-1);
+}
+
+.nav-github {
+  padding: 6px 10px;
+}
+
+.nav-github svg {
+  flex-shrink: 0;
 }
 
 .icon-btn:disabled {
@@ -2239,7 +2251,8 @@ a {
 
 @media (max-width: 720px) {
   .site-nav,
-  .search-trigger {
+  .search-trigger,
+  .nav-github-label {
     display: none;
   }
   .hero {
